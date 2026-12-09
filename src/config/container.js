@@ -14,6 +14,8 @@ import { imageResizeProcessor } from "../handlers/imageResizeProcessor.js";
 import { getOrdersPool } from "../libs/postgres.js";
 import { orderRepository } from "../repositories/orderRepository.js";
 import { createOrderService } from "../services/orderService.js";
+import { csvImportRepository } from "../repositories/csvImportRepository.js";
+import { createCsvImportService } from "../services/csvImportService.js";
 
 const s3Utils = createS3Utils({
   s3Client,
@@ -46,13 +48,22 @@ const orderService = createOrderService({
 
 const imageResizeHandler = imageResizeProcessor({s3Client, profileService});
 
+const csvImportService = createCsvImportService({
+  csvImportRepository,
+  getOrdersPool,
+  s3Utils,
+  bucket: env.AVATAR_BUCKET,
+});
+
+
 export {
   s3Utils,
   sqsUtils,
   dynamoProfileCacheRepository,
   profileService,
   orderService,
-  imageResizeHandler
+  imageResizeHandler,
+  csvImportService,
 };
 
 

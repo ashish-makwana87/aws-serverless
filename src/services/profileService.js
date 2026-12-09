@@ -12,7 +12,7 @@ export const createProfileService = ({
   avatarBucket,
 }) => ({
   getProfile: async (userId) => {
-    
+
     // Checking cache
     let profile = await dynamoProfileCacheRepository.get(userId);
 
