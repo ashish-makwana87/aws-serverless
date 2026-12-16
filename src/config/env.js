@@ -13,7 +13,7 @@ const envSchema = z.object({
 
   AWS_REGION: z.string().min(1).default("ap-south-1"),
 
-  SECRET_NAME: z.string().min(1).optional(),
+  SECRET_NAME: z.string().min(1),
 
   AWS_ENDPOINT: z.url().optional().or(z.literal("")),
   

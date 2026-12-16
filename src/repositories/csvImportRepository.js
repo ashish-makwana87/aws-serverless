@@ -1,3 +1,4 @@
+
 export const csvImportRepository = {
   async createImportJob(pool, {
     id,
@@ -20,5 +21,19 @@ export const csvImportRepository = {
     );
 
     return result.rows[0];
+  },
+
+  async markImportProcessing(pool, importId) {
+    const result = await pool.query(
+      `UPDATE csv_import_jobs
+       SET status = 'PROCESSING',
+           started_at = COALESCE(started_at, NOW())
+       WHERE id = $1
+         AND status IN ('AWAITING_UPLOAD', 'QUEUED')
+       RETURNING id`,
+      [importId],
+    );
+
+    return result.rowCount > 0;
   },
 };
