@@ -67,6 +67,20 @@ resource "aws_iam_policy" "lambda_sqs_policy" {
         Resource = [
           "arn:aws:sqs:${var.aws_region}:${data.aws_caller_identity.current.account_id}:avatar-processing-dev"
         ]
+      },
+      {
+        Effect = "Allow"
+
+        Action = [
+          "sqs:ReceiveMessage",
+          "sqs:DeleteMessage",
+          "sqs:GetQueueAttributes",
+          "sqs:ChangeMessageVisibility"
+        ]
+
+        Resource = [
+          aws_sqs_queue.orders_csv_import.arn
+        ]
       }
     ]
   })
