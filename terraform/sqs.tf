@@ -6,7 +6,7 @@ resource "aws_sqs_queue" "orders_csv_import_dlq" {
 
 resource "aws_sqs_queue" "orders_csv_import" {
   name                       = "orders-csv-import-queue"
-  visibility_timeout_seconds = 180
+  visibility_timeout_seconds = 360
   message_retention_seconds  = 345600
 
   redrive_policy = jsonencode({

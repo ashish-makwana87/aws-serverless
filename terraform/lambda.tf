@@ -99,7 +99,7 @@ resource "aws_lambda_function" "csv_import_worker" {
 
   role = aws_iam_role.lambda_role.arn
 
-  timeout     = 30
+  timeout     = 60
   memory_size = 1024
 
   environment {
