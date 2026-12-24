@@ -38,7 +38,8 @@ locals {
     "GET /user/profile"                 = "x5ahwvo"
 
     # Orders API
-    "POST /api/v1/orders" = "orders001"
+    "POST /api/v1/orders"         = "orders001"
+    "POST /api/v1/orders/imports" = "orders002"
   }
 }
 
